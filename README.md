@@ -40,5 +40,5 @@ Example bodies for every case are in `requests.http`.
 ## Errors
 400 invalid input, 404 missing record or owner, 409 duplicate email.
 
-## Verification results`mvn test`: 
+## Verification results `mvn test`: 
 BUILD SUCCESS. Covers profile and listing creation, mixed-case and empty tag search, owner lookup, unknown owner (404), duplicate email (409), profile patch, blank and invalid input (400), and a missing listing (404).
