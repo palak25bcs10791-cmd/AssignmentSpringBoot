@@ -1,0 +1,74 @@
+@base = http://localhost:8080
+
+### 201 create profile
+POST {{base}}/api/profiles
+Content-Type: application/json
+
+{"shopName":"Clay Studio","email":"clay@example.test","description":"Makes ceramic kitchenware","categories":["ceramics"]}
+
+### 409 duplicate email (run after the first request)
+POST {{base}}/api/profiles
+Content-Type: application/json
+
+{"shopName":"Copy","email":"CLAY@example.test","description":"Duplicate","categories":["ceramics"]}
+
+### 201 create listing
+POST {{base}}/api/listings
+Content-Type: application/json
+
+{"name":"Glazed tea mug","description":"Handmade blue stoneware mug","tags":["drinkware"],"sellerId":1}
+
+### list and retrieve
+GET {{base}}/api/profiles
+###
+GET {{base}}/api/profiles/1
+###
+GET {{base}}/api/listings
+###
+GET {{base}}/api/listings/1
+###
+GET {{base}}/api/listings/by-owner/1
+
+### mixed-case search
+GET {{base}}/api/profiles/search?tag=CeRaMiCs
+###
+GET {{base}}/api/listings/search?tag=DRINKWARE
+
+### empty array
+GET {{base}}/api/listings/search?tag=none
+
+### replace
+PUT {{base}}/api/profiles/1
+Content-Type: application/json
+
+{"shopName":"Clay Studio","email":"clay@example.test","description":"Stoneware","categories":["ceramics","kitchen"]}
+
+###
+PUT {{base}}/api/listings/1
+Content-Type: application/json
+
+{"name":"Tea mug","description":"Blue mug","tags":["drinkware"],"sellerId":1}
+
+### patch one field
+PATCH {{base}}/api/profiles/1
+Content-Type: application/json
+
+{"shopName":"Clay Co"}
+
+###
+PATCH {{base}}/api/listings/1
+Content-Type: application/json
+
+{"name":"Large tea mug"}
+
+### 400 invalid
+POST {{base}}/api/listings
+Content-Type: application/json
+
+{}
+
+### 404 missing record
+GET {{base}}/api/listings/999
+
+### 404 unknown owner
+GET {{base}}/api/listings/by-owner/999
