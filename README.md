@@ -1,6 +1,6 @@
 # Palak Agarwal
-# 25BCS10791 -- palak.25bcs10791@sst.scaler.com
-# Spring Boot Assignment -- Independent Makers Marketplace
+25BCS10791 -- palak.25bcs10791@sst.scaler.com
+Spring Boot Assignment -- Independent Makers Marketplace
 
 # Independent Makers Marketplace
 
